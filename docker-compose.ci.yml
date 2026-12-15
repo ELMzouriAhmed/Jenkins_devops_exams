@@ -1,12 +1,12 @@
 services:
   movie_service:
-    ports:
+    ports: !override
       - "18001:8000"
 
   cast_service:
-    ports:
+    ports: !override
       - "18002:8000"
 
   nginx:
-    ports:
+    ports: !override
       - "18080:8080"
