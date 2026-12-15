@@ -1,16 +1,15 @@
 apiVersion: v1
 kind: Service
 metadata:
-  name: {{ include "fastapiapp.fullname" . }}
+  name: {{ include "movie-catalog.fullname" . }}
   labels:
-    {{- include "fastapiapp.labels" . | nindent 4 }}
+    {{- include "movie-catalog.labels" . | nindent 4 }}
 spec:
   type: {{ .Values.service.type }}
   ports:
     - port: {{ .Values.service.port }}
       targetPort: {{ .Values.service.targetPort }}
-      nodePort: {{ .Values.service.nodePort }}
       protocol: TCP
       name: http
   selector:
-    {{- include "fastapiapp.selectorLabels" . | nindent 4 }}
+    {{- include "movie-catalog.selectorLabels" . | nindent 4 }}

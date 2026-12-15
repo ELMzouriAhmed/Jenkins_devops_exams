@@ -1,0 +1,18 @@
+image:
+  repository: elmzouri/cast-service
+  tag: "1.0"
+
+env:
+  - name: DATABASE_URI
+    value: "postgresql://cast_db_username:cast_db_password@cast-db:5432/cast_db_dev"
+
+database:
+  enabled: true
+  name: cast-db
+  image: postgres:12.1-alpine
+  name_db: cast_db_dev
+  username: cast_db_username
+  password: cast_db_password
+  storage: 1Gi
+
+healthPath: /api/v1/casts/docs

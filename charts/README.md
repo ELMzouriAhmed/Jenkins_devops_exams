@@ -1,29 +1,28 @@
-### How to create helm chart from manifests
-To create helm chart run following command and edit values, chart files and files in templates directory based on your k8s manifests:
+# Movie Catalog Helm Chart
 
-```
-$ helm create fastapiapp
-```
+Ce chart Helm permet de déployer les microservices Movie Catalog.
 
-Now move to the fastapiapp directory and run tree command you should see:
+## Microservices
 
-```
-$ tree
-.
-├── charts
-├── Chart.yaml
-├── README.md
-├── templates
-│   ├── deployment.yaml
-│   ├── _helpers.tpl
-│   ├── hpa.yaml
-│   ├── ingress.yaml
-│   ├── NOTES.txt
-│   ├── serviceaccount.yaml
-│   ├── service.yaml
-│   └── tests
-│       └── test-connection.yaml
-└── values.yaml
-```
+- Movie Service
+- Cast Service
 
-Now you can edit Chart.yaml and modify appVersion and chart version. You can edit values.yaml and provide image registry, name and tag and whatever you want.
+## Configuration de l'image
+
+Les paramètres de l'image sont définis dans values.yaml.
+
+Pour déployer Movie Service :
+
+helm upgrade --install movie-service ./charts \
+  --namespace dev \
+  --create-namespace \
+  --set image.repository=elmzouri/movie-service \
+  --set image.tag=1.0
+
+Pour déployer Cast Service :
+
+helm upgrade --install cast-service ./charts \
+  --namespace dev \
+  --create-namespace \
+  --set image.repository=elmzouri/cast-service \
+  --set image.tag=1.0

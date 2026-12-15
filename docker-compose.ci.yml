@@ -1,0 +1,12 @@
+services:
+  movie_service:
+    ports:
+      - "18001:8000"
+
+  cast_service:
+    ports:
+      - "18002:8000"
+
+  nginx:
+    ports:
+      - "18080:8080"
