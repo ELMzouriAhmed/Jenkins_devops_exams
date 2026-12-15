@@ -157,7 +157,7 @@ def deployToNamespace(String targetNamespace) {
                 --set image.tag=${IMAGE_TAG} \
                 --wait --timeout 5m
 
-            echo "Déploiement terminé dans ${targetNamespace}"
+            echo "Sucsses deply in  ${targetNamespace}"
         """
     }
 }
