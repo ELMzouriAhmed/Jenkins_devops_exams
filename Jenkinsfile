@@ -110,9 +110,13 @@ pipeline {
         }
 
         stage('Approval et Deploy PROD') {
-            when {
-                branch 'master'
-            }
+          when {
+             expression {
+                return env.GIT_BRANCH == 'origin/master' ||
+                       env.GIT_BRANCH == 'refs/remotes/origin/master' ||
+                       env.BRANCH_NAME == 'master'
+                   }
+                }
             steps {
                 timeout(time: 15, unit: 'MINUTES') {
                     input message: 'Autoriser le déploiement en production ?',
